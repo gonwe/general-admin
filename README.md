@@ -1,118 +1,93 @@
-# General Admin
+# DeskWeave
 
-[English](#general-admin) | [简体中文](#简体中文)
+[English](#deskweave) | [简体中文](#简体中文)
 
-A lightweight office automation (OA) administration frontend built with Vite 2, Vue 3 and Element Plus.
+A small, full-stack office administration project built with Vue 3, Koa and MongoDB. DeskWeave brings user, role, menu and department management together in one repository.
 
-## Features and stack
+Maintained by [gonwe](https://github.com/gonwe). Originally developed as two separate projects; now consolidated for easier maintenance.
 
-- User, role, menu and department management.
-- Vue 3 Composition API, Vue Router 4 and Vuex 4.
-- Element Plus, Axios and Sass.
+## Features
 
-## Getting started
+- User and department management
+- Role and menu management
+- JWT-based authentication and menu permission management
+- Vue 3 / Element Plus administration interface
+- Koa 2 REST API backed by MongoDB and Mongoose
 
-```bash
-npm install
-npm run dev
-npm run build
-```
+## Project layout
 
-Source code lives in `src/`: API requests, assets, shared components, configuration, routing, state, utilities and views. The backend is [general-admin-server](https://github.com/gonwe/general-admin-server).
-
-Contributions via pull requests are welcome.
-
-## License
-
-MIT.
-
-## 简体中文
-
-<p align="center">
-  <img src="https://img.shields.io/badge/license-MIT-green" alt="License MIT" />
-  <img src="https://img.shields.io/badge/vue-3.x-4FC08D?logo=vue.js" alt="Vue 3" />
-  <img src="https://img.shields.io/badge/element--plus-1.x-409EFF?logo=element" alt="Element Plus" />
-  <img src="https://img.shields.io/badge/vite-2.x-646CFF?logo=vite" alt="Vite 2" />
-</p>
-
-轻量级在线办公（OA）系统前端，基于 **Vite 2 + Vue 3 + Element Plus** 构建，提供用户管理、角色管理、菜单管理和部门管理等核心功能。
-
----
-
-## 技术栈
-
-| 类别       | 技术                                 |
-| ---------- | ------------------------------------ |
-| 构建工具   | Vite 2                               |
-| 前端框架   | Vue 3（Composition API）             |
-| 路由       | Vue Router 4                         |
-| 状态管理   | Vuex 4                               |
-| UI 组件库  | Element Plus                         |
-| HTTP 客户端 | Axios                               |
-| CSS 预处理器 | Sass                               |
-
-## 功能模块
-
-- 用户管理
-- 角色管理
-- 菜单管理
-- 部门管理
-
-## 安装与使用
-
-```bash
-# 安装依赖
-npm install
-
-# 启动开发服务器
-npm run dev
-
-# 编译生产版本
-npm run build
-```
-
-## 目录结构
-
-```
-general-admin/
-├── public/                 # 静态资源
-├── src/
-│   ├── api/                # 接口请求
-│   ├── assets/             # 样式、图片等资源
-│   ├── components/         # 公共组件
-│   ├── config/             # 项目配置
-│   ├── router/             # 路由配置
-│   ├── store/              # Vuex 状态管理
-│   ├── utils/              # 工具函数
-│   ├── views/              # 页面视图
-│   │   ├── Login.vue       # 登录页
-│   │   ├── User.vue        # 用户管理
-│   │   ├── Role.vue        # 角色管理
-│   │   ├── Menu.vue        # 菜单管理
-│   │   ├── Dept.vue        # 部门管理
-│   │   ├── Welcom.vue      # 欢迎页
-│   │   └── 404.vue         # 404 页面
-│   ├── App.vue             # 根组件
-│   └── main.js             # 入口文件
-├── index.html              # HTML 模板
-├── vite.config.js          # Vite 配置
-├── package.json
+```text
+deskweave/
+├── frontend/       # Vue 3, Vite 2, Element Plus
+├── backend/        # Node.js, Koa 2, MongoDB
+├── package.json    # Convenience commands
 └── README.md
 ```
 
-## 后端对接
+The frontend and backend retain their own package manifests and original documentation: [frontend](frontend/README.md) · [backend](backend/README.md).
 
-本项目需要配合后端服务使用，后端仓库地址：
+## Local development
 
-[general-admin-server](https://github.com/gonwe/general-admin-server)
+This is a legacy learning project, not a production-ready system. It uses older dependencies and authentication patterns. Use an isolated local environment and sample data only.
 
-## 参与贡献
+Start a local MongoDB instance, then install the two applications independently:
 
-1. Fork 本仓库
-2. 新建 `Feat_xxx` 分支
-3. 提交代码
-4. 新建 Pull Request
+```bash
+npm run setup
+```
+
+In two separate terminals at the repository root:
+
+```bash
+npm run dev:backend
+```
+
+```bash
+npm run dev:frontend
+```
+
+The frontend dev server listens on http://localhost:8080 and proxies /api to http://localhost:3001. The backend's default MongoDB connection is configured in `backend/config/index.js` (database `oasystem`). The existing database requires suitable user, role, menu and counter records; this repository does not yet include a complete database seed or migration.
+
+Build the frontend with:
+
+```bash
+npm run build
+```
+
+The build command produces frontend assets, not a complete production deployment. Production API routing and deployment configuration still need work.
+
+## Status and security
+
+This consolidation preserves the original source and dependencies. It is not a dependency upgrade, security review or new release. The original code has hard-coded JWT signing configuration, legacy password hashing, request logging and incomplete authorization hardening. It also contains an external mock API configuration. Do not expose it to the internet or use real credentials or production data without addressing these issues. End-to-end execution has not been verified as part of this merge.
+
+Original backend history remains in [general-admin-server](https://github.com/gonwe/general-admin-server); this repository retains the original frontend history and imports the backend source snapshot.
 
 ## License
 
-MIT
+[MIT](LICENSE)
+
+## 简体中文
+
+DeskWeave 是一个小型前后端分离的办公管理学习项目，采用 Vue 3、Element Plus、Koa 2 和 MongoDB。将原来的 general-admin 和 general-admin-server 整合到同一个仓库，便于统一维护。
+
+### 功能
+
+- 用户、部门、角色与菜单管理
+- JWT 登录认证与菜单权限管理
+- Vue 管理后台与 Koa REST API
+
+### 本地运行
+
+先启动本地 MongoDB，再执行 `npm run setup` 安装前后端依赖。分别在两个终端运行 `npm run dev:backend` 和 `npm run dev:frontend`。
+
+前端默认端口 8080，后端默认端口 3001，开发环境通过 Vite 代理 /api。数据库连接配置在 `backend/config/index.js`，默认数据库 oasystem；目前没有完整的初始化数据脚本，需要准备相应的用户、角色、菜单与计数器记录。
+
+运行 `npm run build` 构建前端。原有文档保留在 [frontend/README.md](frontend/README.md) 和 [backend/README.md](backend/README.md)。
+
+### 项目状态
+
+这是旧版学习项目的代码整合，不是依赖升级或生产可用性承诺。原有硬编码 JWT 签名配置、旧密码哈希方式、请求日志、权限校验与外部 Mock API 配置需要完善。请仅在隔离的本地环境中使用测试数据，不要直接部署到公网。尚未完成合并后的端到端运行测试。
+
+前端历史保留在本仓库，后端历史保留在 [general-admin-server](https://github.com/gonwe/general-admin-server)，本次导入后端源码快照。
+
+作者：[gonwe](https://github.com/gonwe)。许可证：[MIT](LICENSE)。
