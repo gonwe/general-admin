@@ -1,5 +1,33 @@
 # General Admin
 
+[English](#general-admin) | [简体中文](#简体中文)
+
+A lightweight office automation (OA) administration frontend built with Vite 2, Vue 3 and Element Plus.
+
+## Features and stack
+
+- User, role, menu and department management.
+- Vue 3 Composition API, Vue Router 4 and Vuex 4.
+- Element Plus, Axios and Sass.
+
+## Getting started
+
+```bash
+npm install
+npm run dev
+npm run build
+```
+
+Source code lives in `src/`: API requests, assets, shared components, configuration, routing, state, utilities and views. The backend is [general-admin-server](https://github.com/gonwe/general-admin-server).
+
+Contributions via pull requests are welcome.
+
+## License
+
+MIT.
+
+## 简体中文
+
 <p align="center">
   <img src="https://img.shields.io/badge/license-MIT-green" alt="License MIT" />
   <img src="https://img.shields.io/badge/vue-3.x-4FC08D?logo=vue.js" alt="Vue 3" />
