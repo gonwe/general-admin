@@ -38,9 +38,7 @@ app.use(
 
 // logger
 app.use(async (ctx, next) => {
-    const start = new Date();
-    log4js.info(`get params:${JSON.stringify(ctx.request.query)}`)
-    log4js.info(`post params:${JSON.stringify(ctx.request.body)}`)
+    log4js.info(`${ctx.method} ${ctx.path}`);
     await next().catch((err) => {
         if (err.status == 401) {
             ctx.status = 200,
@@ -51,7 +49,7 @@ app.use(async (ctx, next) => {
     });
 });
 // tokrn
-app.use(koajwt({ secret: "gonwe" }).unless({ path: [/^\/api\/users\/login/] }))
+app.use(koajwt({ secret: require("./config").JWT_SECRET }).unless({ path: [/^\/api\/users\/login$/] }))
 
 
 // routes

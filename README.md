@@ -58,7 +58,7 @@ The build command produces frontend assets, not a complete production deployment
 
 ## Status and security
 
-This consolidation preserves the original source and dependencies. It is not a dependency upgrade, security review or new release. The original code has hard-coded JWT signing configuration, legacy password hashing, request logging and incomplete authorization hardening. It also contains an external mock API configuration. Do not expose it to the internet or use real credentials or production data without addressing these issues. End-to-end execution has not been verified as part of this merge.
+This consolidation preserves the original source and dependencies. It is not a dependency upgrade, security review or new release. The JWT signing key is now read from `JWT_SECRET` (minimum 32 characters); development generates a temporary random key if unset. Set `MONGODB_URL` to override the local database URL. Request bodies are no longer logged. Legacy password hashing and incomplete authorization hardening remain. Existing tokens are invalid after this change; sign in again. It also contains an external mock API configuration. For local development, pass environment variables in the shell before starting the backend. Production requires an explicit JWT secret. Do not expose it to the internet or use real credentials or production data without addressing these issues. End-to-end execution has not been verified as part of this merge.
 
 Original backend history remains in [general-admin-server](https://github.com/gonwe/general-admin-server); this repository retains the original frontend history and imports the backend source snapshot.
 
@@ -91,3 +91,7 @@ DeskWeave 是一个小型前后端分离的办公管理学习项目，采用 Vue
 前端历史保留在本仓库，后端历史保留在 [general-admin-server](https://github.com/gonwe/general-admin-server)，本次导入后端源码快照。
 
 作者：[gonwe](https://github.com/gonwe)。许可证：[MIT](LICENSE)。
+
+### 安全维护说明
+
+JWT 密钥由环境变量 `JWT_SECRET` 配置（至少 32 字符），开发环境未配置时使用进程内随机密钥；生产模式必须显式配置。`MONGODB_URL` 可覆盖默认数据库连接。已停止记录请求体，并限制登录参数为字符串。更新后旧 token 失效，需要重新登录。旧密码哈希、默认密码与服务端权限校验仍需进一步整改，暂不建议公网部署。

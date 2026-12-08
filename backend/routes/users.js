@@ -13,10 +13,12 @@ const { decoded } = require("./../utils/util");
 router.prefix("/users");
 
 router.post("/login", async (ctx) => {
-    console.log(ctx.request.body);
-    // log4js.info(ctx.request.body);
     try {
-        const { userName, userPwd } = ctx.request.body;
+        const { userName, userPwd } = ctx.request.body || {};
+        if (typeof userName !== "string" || typeof userPwd !== "string" || !userName || !userPwd) {
+            ctx.body = util.fail("账号或者密码不正确", util.CODE.USER_LOGIN_ERROR);
+            return;
+        }
         /**
          * 返回自定义数据的三种方式
          * 1."userId " 字符串内用空格隔开
@@ -32,7 +34,7 @@ router.post("/login", async (ctx) => {
                 {
                     data,
                 },
-                "gonwe",
+                require("../config").JWT_SECRET,
                 { expiresIn: "1h" }
             );
             data.token = token;
@@ -42,7 +44,7 @@ router.post("/login", async (ctx) => {
         }
 
     } catch (error) {
-        ctx.body = util.fail(error.stack, util.CODE.USER_LOGIN_ERROR);
+        ctx.body = util.fail("登录失败，请重试", util.CODE.USER_LOGIN_ERROR);
     }
 });
 
@@ -85,7 +87,7 @@ router.post("/delete", async (ctx) => {
     const { userIds } = ctx.request.body;
     const res = await User.updateMany({ userId: { $in: userIds } }, { state: 2 });
     if (res.nModified) {
-        ctx.body = util.success(res, `删除成功！共删除${nModified}条数据！`);
+        ctx.body = util.success(res, `删除成功！共删除${res.nModified}条数据！`);
         return;
     }
     ctx.body = util.fail("删除失败");
@@ -124,7 +126,6 @@ router.post("/operate", async (ctx) => {
                     { $inc: { sequence_value: 1 } },
                     { new: true }
                 );
-                console.log("doc=>", doc);
                 const user = new User({
                     userId: doc.sequence_value,
                     userName,
@@ -138,13 +139,7 @@ router.post("/operate", async (ctx) => {
                     mobile,
                 });
 
-                user.save((error, doc) => {
-                    if (error) {
-                        console.log(error);
-                    } else {
-                        console.log(doc);
-                    }
-                });
+                await user.save();
                 ctx.body = util.success({}, "用户创建成功！");
             } catch (error) {
                 ctx.body = util.fail(`${error.stack} 用户创建失败！`);
@@ -172,7 +167,7 @@ router.post("/operate", async (ctx) => {
 router.get("/getPermissions", async (ctx) => {
     // 解析token的信息
     const { authorization } = ctx.request.header;
-    const { data: userInfo } = decoded(authorization, "gonwe");
+    const { data: userInfo } = decoded(authorization, require("../config").JWT_SECRET);
     // 通过token获取的用户ID和角色列表
     const menuList = await getTree(userInfo.role, userInfo.roleList);
     const actionList = getActionList(menuList);
