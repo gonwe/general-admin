@@ -2,9 +2,11 @@
 
 [English](#deskweave) | [简体中文](#简体中文)
 
+Maintainer: [gonwe](https://github.com/gonwe) · [Project standards](https://github.com/gonwe/gonwe/blob/main/PROJECT_STANDARDS.md)
+
 A small, full-stack office administration project built with Vue 3, Koa and MongoDB. DeskWeave brings user, role, menu and department management together in one repository.
 
-Maintained by [gonwe](https://github.com/gonwe). Originally developed as two separate projects; now consolidated for easier maintenance.
+Originally developed as two separate projects; now consolidated for easier maintenance.
 
 ## Features
 
